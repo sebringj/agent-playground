@@ -1,6 +1,8 @@
 # Agent Playground Docs
 
-This repository is a documentation and skill-design workspace for building GitHub Copilot agents and skills using a workflow-first approach.
+This repository is a documentation and starter-pattern workspace for designing cloud agent systems with a workflow-first approach.
+
+The docs are shared across both GitHub Copilot and Claude Code. They are not Copilot-only docs.
 
 ## Reading Order
 
@@ -18,7 +20,7 @@ Use `agent-design-plan.md` as the coordination note for why the docs are split t
 
 ## What Each Doc Does
 
-- `nate-agent-foundations.md`: Core build order for designing Copilot agents and skills.
+- `nate-agent-foundations.md`: Core build order for designing agents and skills.
 - `skills-as-agents-checklist.md`: Pre-build gate for deciding whether something should become a skill, workflow step, or orchestrating agent.
 - `cloud-platforms-overview.md`: Fast comparison of major cloud agent platforms.
 - `cloud-platform-stage-map.md`: Stage-by-stage map of how each platform tends to think.
@@ -33,6 +35,7 @@ Use `agent-design-plan.md` as the coordination note for why the docs are split t
 - GitHub Copilot repository instructions live in `.github/`.
 - Agent skills live in `.github/skills/`.
 - Claude Code project guidance lives in `CLAUDE.md` and `.claude/commands/`.
+- Example artifacts live in `examples/`.
 - Skills should follow the workflow-first rules in `docs/nate-agent-foundations.md` and `docs/skills-as-agents-checklist.md`.
 
 ## Tool Entry Points

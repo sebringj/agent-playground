@@ -1,12 +1,16 @@
 # Agent Playground
 
-This repository is a documentation and skill-design workspace for building agent systems that work well with both GitHub Copilot and Claude Code.
+This repository is a documentation and starter-pattern workspace for designing cloud agent systems.
 
-The project is centered on one idea: agent design should start from workflows, data, permissions, observability, and evaluation, not from prompts alone.
+It compares major cloud agent approaches, captures workflow-first design guidance, and packages those ideas so they can be used from both GitHub Copilot and Claude Code.
+
+The core premise is simple: agent design should start from workflows, data, permissions, observability, and evaluation, not from prompts alone.
 
 ## What This Repo Contains
 
 - Shared design docs in `docs/`
+- Cloud-provider reference folders in `docs/cloud-platforms/`
+- Example artifacts in `examples/cloud-platforms/`
 - GitHub Copilot repository instructions and skills in `.github/`
 - Claude Code project guidance and commands in `.claude/` and `CLAUDE.md`
 
@@ -14,11 +18,11 @@ The project is centered on one idea: agent design should start from workflows, d
 
 Use this repository to:
 
-- Design workflow-first agents and skills
-- Compare cloud agent platform approaches
-- Create provider-specific starting points
+- Design workflow-first cloud agents and skills
+- Compare how major cloud agent platforms think about orchestration
+- Create provider-specific starting points and examples
 - Define evaluation and post-launch review patterns
-- Keep Copilot and Claude setup aligned without duplicating the core design guidance
+- Support both GitHub Copilot and Claude Code without duplicating the core guidance
 
 ## Start Here
 
@@ -34,6 +38,10 @@ Then use the cloud platform material:
 2. `docs/cloud-platform-stage-map.md`
 3. `docs/cloud-platforms-detailed-notes.md`
 4. `docs/cloud-platforms/`
+
+If you want concrete samples, then use:
+
+1. `examples/cloud-platforms/`
 
 ## Tooling Layout
 
@@ -67,3 +75,5 @@ Documentation stays in `docs/`. Example code and configuration stay in `examples
 ## Working Principle
 
 Keep `docs/` as the shared source of truth. Tool-specific files in `.github/` and `.claude/` should point back to the docs rather than re-explaining the whole system.
+
+The repo is not primarily a Copilot repo or a Claude repo. It is a cloud-agent design repo that includes first-class entrypoints for both.
