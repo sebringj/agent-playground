@@ -1,0 +1,37 @@
+{
+  "workflowName": "support-ticket-triage",
+  "orchestrator": {
+    "name": "ticket-orchestrator",
+    "trigger": "ticket.created",
+    "context": [
+      "ticketId",
+      "customerTier",
+      "productArea",
+      "conversationSummary"
+    ]
+  },
+  "connectedAgents": [
+    {
+      "name": "classification-agent",
+      "input": {
+        "ticketId": "{{ticketId}}",
+        "summary": "{{conversationSummary}}"
+      },
+      "output": ["severity", "category", "confidence"]
+    },
+    {
+      "name": "response-drafting-agent",
+      "input": {
+        "ticketId": "{{ticketId}}",
+        "category": "{{classification.category}}",
+        "customerTier": "{{customerTier}}"
+      },
+      "output": ["draftReply"]
+    }
+  ],
+  "deterministicRails": {
+    "requiredFields": ["ticketId", "customerTier", "productArea"],
+    "approvalRequiredFor": ["customerSend"],
+    "auditLog": true
+  }
+}

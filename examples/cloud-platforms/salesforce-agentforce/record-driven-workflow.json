@@ -1,0 +1,30 @@
+{
+  "workflowName": "case-triage-and-follow-up",
+  "businessObjects": {
+    "case": {
+      "requiredFields": ["Id", "Priority", "Origin", "AccountId", "Description"]
+    },
+    "account": {
+      "requiredFields": ["Id", "Tier", "OwnerId"]
+    }
+  },
+  "steps": [
+    {
+      "name": "validate-record-context",
+      "type": "deterministic",
+      "checks": ["requiredFieldsPresent", "recordOwnershipResolved"]
+    },
+    {
+      "name": "classify-case",
+      "type": "agentic",
+      "input": ["case.Description", "case.Priority", "account.Tier"],
+      "output": ["caseCategory", "suggestedDisposition"]
+    },
+    {
+      "name": "draft-follow-up",
+      "type": "agentic",
+      "input": ["case.Id", "caseCategory", "suggestedDisposition"],
+      "output": ["draftMessage"]
+    }
+  ]
+}
